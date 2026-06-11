@@ -1,0 +1,59 @@
+.app {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-deep);
+}
+
+.canvasArea {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: #000;
+}
+
+.canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.canvas canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.pauseOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 5, 16, 0.7);
+  backdrop-filter: blur(4px);
+  gap: 16px;
+  z-index: 10;
+}
+
+.pauseOverlay span {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 8px;
+}
+
+.pauseOverlay button {
+  padding: 10px 28px;
+  border-radius: 8px;
+  border: 1px solid var(--accent-primary);
+  background: rgba(102, 126, 234, 0.15);
+  color: var(--text-primary);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+
+.pauseOverlay button:hover {
+  background: rgba(102, 126, 234, 0.3);
+}

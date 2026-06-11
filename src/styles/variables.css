@@ -1,0 +1,31 @@
+:root {
+  /* Backgrounds */
+  --bg-deep: #050510;
+  --bg-surface: #0d0d1f;
+  --bg-elevated: #13132e;
+
+  /* Borders */
+  --border: #1e1e40;
+  --border-bright: #2a2a5a;
+
+  /* Text */
+  --text-primary: #e8e8ff;
+  --text-secondary: #8888aa;
+  --text-muted: #555577;
+
+  /* Accent */
+  --accent-primary: #667eea;
+  --accent-secondary: #764ba2;
+  --accent-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --accent-glow: rgba(102, 126, 234, 0.3);
+
+  /* Status */
+  --success: #43e97b;
+  --danger: #f5365c;
+
+  /* Layout */
+  --sidebar-width: 200px;
+  --radius-card: 12px;
+  --radius-btn: 8px;
+  --radius-sm: 4px;
+}
