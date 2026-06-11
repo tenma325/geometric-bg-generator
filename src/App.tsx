@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useGeneratorStore } from "./stores/useGeneratorStore";
-import { loadSketch, removeSketch, savePNG } from "./sketches/sketchManager";
+import { loadSketch, removeSketch, savePNG, setPaused } from "./sketches/sketchManager";
 import { MODES } from "./sketches/types";
 import Sidebar from "./components/Sidebar/Sidebar";
 import styles from "./App.module.css";
@@ -12,6 +12,7 @@ export default function App() {
     params,
     colors,
     bgColor,
+    seed,
     paused,
     fullscreen,
     randomize,
@@ -19,12 +20,19 @@ export default function App() {
     toggleFullscreen,
   } = useGeneratorStore();
 
-  // Load/reload sketch on mode/params/colors/bgColor change
+  // Load/update sketch on any visual change (shader modes update in place)
   useEffect(() => {
     if (!canvasRef.current) return;
-    loadSketch(mode, params, colors, bgColor, canvasRef.current).catch(console.error);
-    return () => removeSketch();
-  }, [mode, params, colors, bgColor]);
+    loadSketch(mode, params, colors, bgColor, seed, canvasRef.current).catch(console.error);
+  }, [mode, params, colors, bgColor, seed]);
+
+  // Destroy only on unmount
+  useEffect(() => () => removeSketch(), []);
+
+  // Pause/resume the running sketch
+  useEffect(() => {
+    setPaused(paused);
+  }, [paused]);
 
   // Keyboard shortcuts
   useEffect(() => {
@@ -44,7 +52,7 @@ export default function App() {
       } else if (key === "F") {
         e.preventDefault();
         toggleFullscreen();
-      } else if (key >= "1" && key <= "5") {
+      } else if (key >= "1" && key <= "9") {
         e.preventDefault();
         const idx = parseInt(key) - 1;
         if (MODES[idx]) {

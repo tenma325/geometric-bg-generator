@@ -471,5 +471,7 @@ export function getSketch(
     case "voxelSphere": return voxelSphere(params, colors, bgColor);
     case "metaballs":   return metaballs(params, colors, bgColor);
     case "geoFlow":     return geoFlow(params, colors, bgColor);
+    default:
+      throw new Error(`Not a p5 mode: ${mode}`);
   }
 }

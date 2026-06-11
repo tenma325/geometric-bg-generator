@@ -1,12 +1,19 @@
 import { create } from "zustand";
 import type { Mode, Params } from "../sketches/types";
-import { PRESET_PALETTES } from "../sketches/types";
+import { MODES, PRESET_PALETTES } from "../sketches/types";
+
+// Allow deep-linking a mode via URL hash, e.g. /#pixelFlow
+function initialMode(): Mode {
+  const h = window.location.hash.replace("#", "");
+  return MODES.some((m) => m.id === h) ? (h as Mode) : "halftoneFlow";
+}
 
 interface GeneratorState {
   mode: Mode;
   params: Params;
   colors: string[];
   bgColor: string;
+  seed: number;
   paused: boolean;
   fullscreen: boolean;
 
@@ -20,10 +27,11 @@ interface GeneratorState {
 }
 
 export const useGeneratorStore = create<GeneratorState>((set) => ({
-  mode: "fluidGrid",
-  params: { speed: 50, density: 50, complexity: 50, intensity: 70 },
+  mode: initialMode(),
+  params: { speed: 40, density: 65, complexity: 35, intensity: 70, warp: 60 },
   colors: PRESET_PALETTES[0].colors,
-  bgColor: "#050510",
+  bgColor: PRESET_PALETTES[0].bg ?? "#050510",
+  seed: 0,
   paused: false,
   fullscreen: false,
 
@@ -35,16 +43,19 @@ export const useGeneratorStore = create<GeneratorState>((set) => ({
   setColors: (colors) => set({ colors }),
 
   randomize: () =>
-    set((state) => {
+    set(() => {
       const palette = PRESET_PALETTES[Math.floor(Math.random() * PRESET_PALETTES.length)];
       return {
         params: {
-          speed: Math.floor(Math.random() * 100),
+          speed: 20 + Math.floor(Math.random() * 60),
           density: Math.floor(Math.random() * 100),
           complexity: Math.floor(Math.random() * 100),
-          intensity: Math.floor(Math.random() * 100),
+          intensity: 30 + Math.floor(Math.random() * 70),
+          warp: Math.floor(Math.random() * 100),
         },
         colors: palette.colors,
+        ...(palette.bg ? { bgColor: palette.bg } : {}),
+        seed: Math.random() * 100,
       };
     }),
 

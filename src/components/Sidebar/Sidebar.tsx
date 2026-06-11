@@ -11,17 +11,20 @@ export default function Sidebar({ onRandom }: Props) {
   const { mode, params, colors, bgColor, setMode, setParam, setColors, setBgColor } =
     useGeneratorStore();
 
-  const paramKeys: (keyof Params)[] = ["speed", "density", "complexity", "intensity"];
+  const paramKeys: (keyof Params)[] = ["speed", "density", "complexity", "intensity", "warp"];
 
   const paramLabels: Record<keyof Params, string> = {
     speed: "Speed",
     density: "Density",
     complexity: "Complexity",
     intensity: "Intensity",
+    warp: "Warp",
   };
 
   function handlePaletteClick(idx: number) {
-    setColors(PRESET_PALETTES[idx].colors);
+    const palette = PRESET_PALETTES[idx];
+    setColors(palette.colors);
+    if (palette.bg) setBgColor(palette.bg);
   }
 
   function handleCustomColor(e: React.ChangeEvent<HTMLInputElement>) {
@@ -116,7 +119,7 @@ export default function Sidebar({ onRandom }: Props) {
       {/* Keyboard hint */}
       <div className={styles.hint}>
         <span>R</span> random &nbsp;
-        <span>1–5</span> modes &nbsp;
+        <span>1–9</span> modes &nbsp;
         <span>S</span> save &nbsp;
         <span>Space</span> pause
       </div>
